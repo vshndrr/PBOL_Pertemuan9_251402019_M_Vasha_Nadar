@@ -8,6 +8,9 @@ import javax.swing.*;
 // Kelas utama jendela aplikasi yang mewarisi JFrame
 public class GaleriHewan extends JFrame {
 
+    // Menyimpan daftar objek hewan agar bisa diakses oleh shortcut keyboard 1, 2, dan 3
+    private final Hewan[] daftarHewan = new Hewan[3];
+
     // Konstruktor untuk mengatur properti jendela, menu bar, galeri kartu, dan tombol bawah
     public GaleriHewan() {
         // Mengatur judul, ukuran 750x480, posisi tengah layar, serta ukuran minimum agar kartu tidak terpotong
@@ -30,9 +33,9 @@ public class GaleriHewan extends JFrame {
         panelGaleri.setBorder(BorderFactory.createEmptyBorder(20, 25, 20, 25));
 
         // Membuat ketiga kartu hewan secara berurutan menggunakan satu method yang sama
-        panelGaleri.add(buatKartuHewan("Anjing", "dog.jpg", "Guk Guk", "Guk Guk! Ayo main lempar bola!"));
-        panelGaleri.add(buatKartuHewan("Kucing", "cat.jpg", "Meow Meow", "Meow Meow! Elus kepalaku dong!"));
-        panelGaleri.add(buatKartuHewan("Hamster", "hamster.jpg", "Ciittt Cittt", "Ciittt Cittt! Aku lagi makan kuaci!"));
+        panelGaleri.add(buatKartuHewan(0, "Anjing", "dog.jpg", "Guk Guk", "Guk Guk! Ayo main lempar bola!"));
+        panelGaleri.add(buatKartuHewan(1, "Kucing", "cat.jpg", "Meow Meow", "Meow Meow! Elus kepalaku dong!"));
+        panelGaleri.add(buatKartuHewan(2, "Hamster", "hamster.jpg", "Ciittt Cittt", "Ciittt Cittt! Aku lagi makan kuaci!"));
 
         // Memasang panel galeri di tengah dan tombol sapa di bagian bawah frame
         add(panelGaleri, BorderLayout.CENTER);
@@ -41,8 +44,8 @@ public class GaleriHewan extends JFrame {
 
         // Menjadikan tombol "Sapa Mereka!" sebagai default button agar bisa dipicu dengan tombol Enter
         getRootPane().setDefaultButton(tombolSapa);
-        // Mendaftarkan tombol Escape agar memicu konfirmasi keluar dari mana saja di dalam jendela
-        daftarkanShortcutEscape();
+        // Mendaftarkan shortcut keyboard Escape dan angka 1-3 pada root pane
+        daftarkanShortcutKeyboard();
 
         // Menambahkan WindowAdapter agar klik tombol X memanggil konfirmasi keluar
         addWindowListener(new WindowAdapter() {
@@ -53,9 +56,10 @@ public class GaleriHewan extends JFrame {
         });
     }
 
-    // Method tunggal yang dipanggil berulang untuk membuat objek Hewan dan panel kartunya
-    private JPanel buatKartuHewan(String namaHewan, String namaFile, String suara, String sapaan) {
+    // Method tunggal yang dipanggil berulang untuk membuat objek Hewan, menyimpannya, dan mengembalikan kartunya
+    private JPanel buatKartuHewan(int indeks, String namaHewan, String namaFile, String suara, String sapaan) {
         Hewan hewan = new Hewan(namaHewan, namaFile, suara, sapaan);
+        daftarHewan[indeks] = hewan;
         return new KartuHewanPanel(hewan, this);
     }
 
@@ -131,20 +135,38 @@ public class GaleriHewan extends JFrame {
         return tombol;
     }
 
-    // Mendaftarkan aksi tombol Escape pada root pane sebagai jalan pintas konfirmasi keluar
-    private void daftarkanShortcutEscape() {
-        KeyStroke escapeStroke = KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0);
-        getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(escapeStroke, "KONFIRMASI_KELUAR");
-        getRootPane().getActionMap().put("KONFIRMASI_KELUAR", new AbstractAction() {
+    // Mendaftarkan shortcut Escape untuk keluar dan tombol angka 1-3 untuk menyapa tiap hewan via keyboard
+    private void daftarkanShortcutKeyboard() {
+        InputMap inputMap = getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+        ActionMap actionMap = getRootPane().getActionMap();
+
+        // Menghubungkan tombol Escape ke aksi konfirmasi keluar
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "KONFIRMASI_KELUAR");
+        actionMap.put("KONFIRMASI_KELUAR", new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 konfirmasiKeluar();
             }
         });
+
+        // Menghubungkan tombol angka 1, 2, dan 3 ke sapaan Anjing, Kucing, dan Hamster
+        int[] tombolAngka = {KeyEvent.VK_1, KeyEvent.VK_2, KeyEvent.VK_3};
+        for (int i = 0; i < tombolAngka.length; i++) {
+            final int indeksHewan = i;
+            String kunci = "SAPA_HEWAN_" + i;
+            inputMap.put(KeyStroke.getKeyStroke(tombolAngka[i], 0), kunci);
+            actionMap.put(kunci, new AbstractAction() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    sapaSatuHewan(daftarHewan[indeksHewan]);
+                }
+            });
+        }
     }
 
-    // Menampilkan dialog sapaan khusus ketika gambar salah satu hewan diklik
+    // Memainkan efek nada lalu menampilkan dialog sapaan khusus ketika salah satu hewan disapa
     public void sapaSatuHewan(Hewan hewan) {
+        SoundUtil.mainkanSuaraHewan(hewan.getNama());
         JOptionPane.showMessageDialog(
                 this,
                 hewan.getNama() + " berkata: \"" + hewan.getSapaan() + "\"",
@@ -153,13 +175,15 @@ public class GaleriHewan extends JFrame {
         );
     }
 
-    // Menampilkan dialog saat item menu "Sapa Semua Hewan" dipilih
+    // Memainkan nada ceria lalu menampilkan dialog saat item menu "Sapa Semua Hewan" dipilih
     public void tampilkanSapaSemuaMenu() {
+        SoundUtil.mainkanSuaraSemua();
         JOptionPane.showMessageDialog(this, "Semua hewan senang disapa olehmu!");
     }
 
-    // Menampilkan dialog empat baris sapaan saat tombol "Sapa Mereka!" ditekan
+    // Memainkan nada ceria lalu menampilkan dialog empat baris sapaan saat tombol "Sapa Mereka!" ditekan
     public void tampilkanSapaSemuaTombol() {
+        SoundUtil.mainkanSuaraSemua();
         String pesan = "Halo teman-teman kecil!\n"
                 + "Anjing: Guk Guk!\n"
                 + "Kucing: Meow Meow!\n"

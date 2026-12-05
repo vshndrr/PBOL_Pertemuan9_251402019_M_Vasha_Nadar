@@ -23,6 +23,7 @@ Aplikasi desktop berbasis Java Swing (`JFrame`) yang menampilkan galeri tiga hew
 - `KartuHewanPanel.java` — Komponen kartu hewan (`JPanel`) beserta interaksi mouse dan popup klik kanan.
 - `Hewan.java` — Kelas model data hewan (nama, file gambar, suara, sapaan).
 - `ImageUtil.java` — Utilitas pemuatan & penskalaan gambar (`190 × 190`) serta ikon aplikasi.
+- `SoundUtil.java` — Utilitas efek suara sintetis (`javax.sound.sampled`) untuk tiap hewan.
 
 ## Cara Menjalankan
 ```bash
