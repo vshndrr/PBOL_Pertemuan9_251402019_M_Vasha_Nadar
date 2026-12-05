@@ -18,6 +18,12 @@ Aplikasi desktop berbasis Java Swing (`JFrame`) yang menampilkan galeri tiga hew
   - Tombol `"Sapa Mereka!"` menampilkan dialog `"Sapaan Terkirim"`.
   - Tombol `X` dan menu `Keluar` memanggil method `konfirmasiKeluar()` yang sama.
 
+- **Shortcut Keyboard**:
+  - `1`, `2`, `3` → Menyapa Anjing, Kucing, atau Hamster secara langsung.
+  - `Enter` → Memicu tombol `"Sapa Mereka!"`, `Esc` → Konfirmasi keluar.
+- **Audio Hewan (`SoundUtil`)**:
+  - Memutar efek suara sintetis khas Anjing, Kucing, dan Hamster (atau file `dog.wav`, `cat.wav`, `hamster.wav` jika tersedia di folder proyek).
+
 ## Struktur File
 - `GaleriHewan.java` — Kelas utama (`extends JFrame`) berisi `main`, menu bar, tombol sapa, dan dialog konfirmasi keluar.
 - `KartuHewanPanel.java` — Komponen kartu hewan (`JPanel`) beserta interaksi mouse dan popup klik kanan.

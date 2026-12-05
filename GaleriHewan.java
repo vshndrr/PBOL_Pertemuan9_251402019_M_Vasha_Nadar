@@ -191,11 +191,12 @@ public class GaleriHewan extends JFrame {
         JOptionPane.showMessageDialog(this, pesan, "Sapaan Terkirim", JOptionPane.INFORMATION_MESSAGE);
     }
 
-    // Menampilkan dialog petunjuk penggunaan aplikasi berisi tiga poin utama
+    // Menampilkan dialog petunjuk penggunaan aplikasi beserta panduan shortcut keyboard 1, 2, dan 3
     public void tampilkanPetunjuk() {
         String petunjuk = "• Arahkan kursor (hover) ke gambar hewan untuk efek sorotan.\n"
-                + "• Klik gambar hewan untuk menyapa masing-masing hewan.\n"
-                + "• Klik tombol 'Sapa Mereka!' di bagian bawah untuk menyapa semuanya.";
+                + "• Klik gambar hewan untuk menyapa masing-masing hewan (klik kanan untuk menu cepat).\n"
+                + "• Klik tombol 'Sapa Mereka!' di bagian bawah (atau tekan Enter) untuk menyapa semuanya.\n"
+                + "• Tekan angka 1 (Anjing), 2 (Kucing), atau 3 (Hamster) pada keyboard untuk menyapa langsung.";
         JOptionPane.showMessageDialog(this, petunjuk, "Petunjuk", JOptionPane.INFORMATION_MESSAGE);
     }
 
