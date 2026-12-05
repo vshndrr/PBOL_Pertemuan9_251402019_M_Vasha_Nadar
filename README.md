@@ -30,11 +30,3 @@ Aplikasi desktop berbasis Java Swing (`JFrame`) yang menampilkan galeri tiga hew
 javac -encoding UTF-8 *.java
 java Main
 ```
-
-## Push ke GitHub
-Buat repository **public** di GitHub dengan format nama `PBOL_Pertemuan9_NIM_Nama` (contoh: `PBOL_Pertemuan9_2401001_Budi`), lalu jalankan:
-```bash
-git remote add origin https://github.com/<username>/PBOL_Pertemuan9_<NIM>_<Nama>.git
-git branch -M main
-git push -u origin main
-```
