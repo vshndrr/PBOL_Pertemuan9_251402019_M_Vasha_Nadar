@@ -18,10 +18,17 @@ Aplikasi desktop berbasis Java Swing (`JFrame`) yang menampilkan galeri tiga hew
   - Tombol `"Sapa Mereka!"` menampilkan dialog `"Sapaan Terkirim"`.
   - Tombol `X` dan menu `Keluar` memanggil method `konfirmasiKeluar()` yang sama.
 
+## Struktur File
+- `Main.java` — Titik masuk program dan pengaturan *Look and Feel*.
+- `GaleriHewan.java` — Jendela utama (`JFrame`), menu bar, tombol sapa, dan dialog konfirmasi keluar.
+- `KartuHewanPanel.java` — Komponen kartu hewan (`JPanel`) beserta interaksi mouse dan popup klik kanan.
+- `Hewan.java` — Kelas model data hewan (nama, file gambar, suara, sapaan).
+- `ImageUtil.java` — Utilitas pemuatan & penskalaan gambar (`190 × 190`) serta ikon aplikasi.
+
 ## Cara Menjalankan
 ```bash
-javac -encoding UTF-8 GaleriHewan.java
-java GaleriHewan
+javac -encoding UTF-8 *.java
+java Main
 ```
 
 ## Push ke GitHub
