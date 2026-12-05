@@ -189,4 +189,26 @@ public class GaleriHewan extends JFrame {
             System.exit(0);
         }
     }
+
+    // Method main sebagai titik masuk utama program pada kelas yang mewarisi JFrame
+    public static void main(String[] args) {
+        // Mengatur Look and Feel agar tampilan komponen mengikuti gaya sistem operasi pengguna
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            // Mengubah teks tombol konfirmasi default JOptionPane agar berbahasa Indonesia
+            UIManager.put("OptionPane.yesButtonText", "Ya");
+            UIManager.put("OptionPane.noButtonText", "Tidak");
+        } catch (Exception ex) {
+            // Membiarkan program tetap berjalan dengan tampilan bawaan Java jika gagal memuat tema OS
+        }
+
+        // Menjalankan pembuatan GUI di Event Dispatch Thread agar antarmuka aman dari masalah thread
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                // Membuat objek jendela utama GaleriHewan dan langsung menampilkannya ke layar
+                new GaleriHewan().setVisible(true);
+            }
+        });
+    }
 }

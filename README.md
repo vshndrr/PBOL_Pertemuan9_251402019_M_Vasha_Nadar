@@ -19,8 +19,7 @@ Aplikasi desktop berbasis Java Swing (`JFrame`) yang menampilkan galeri tiga hew
   - Tombol `X` dan menu `Keluar` memanggil method `konfirmasiKeluar()` yang sama.
 
 ## Struktur File
-- `Main.java` — Titik masuk program dan pengaturan *Look and Feel*.
-- `GaleriHewan.java` — Jendela utama (`JFrame`), menu bar, tombol sapa, dan dialog konfirmasi keluar.
+- `GaleriHewan.java` — Kelas utama (`extends JFrame`) berisi `main`, menu bar, tombol sapa, dan dialog konfirmasi keluar.
 - `KartuHewanPanel.java` — Komponen kartu hewan (`JPanel`) beserta interaksi mouse dan popup klik kanan.
 - `Hewan.java` — Kelas model data hewan (nama, file gambar, suara, sapaan).
 - `ImageUtil.java` — Utilitas pemuatan & penskalaan gambar (`190 × 190`) serta ikon aplikasi.
@@ -28,5 +27,5 @@ Aplikasi desktop berbasis Java Swing (`JFrame`) yang menampilkan galeri tiga hew
 ## Cara Menjalankan
 ```bash
 javac -encoding UTF-8 *.java
-java Main
+java GaleriHewan
 ```
